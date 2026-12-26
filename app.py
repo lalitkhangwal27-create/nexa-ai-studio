@@ -138,6 +138,10 @@ def data_tool():
             output = "⚠️ Kripya sirf .pdf file hi upload karein."
 
     return render_template("data_tool.html", output=output)
+    
+@app.route("/google9497935a2f7e35d9.html")
+def google_verify():
+    return "google-site-verification: google9497935a2f7e35d9.html"
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
