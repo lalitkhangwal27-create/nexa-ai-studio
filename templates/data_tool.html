@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business PDF & Data Helper — NexaAI Studio</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #060913;
+            background-image: 
+                radial-gradient(at 15% 15%, rgba(56, 189, 248, 0.18) 0px, transparent 50%),
+                radial-gradient(at 85% 20%, rgba(168, 85, 247, 0.16) 0px, transparent 50%),
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: rgba(6, 9, 19, 0.85);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            background: linear-gradient(90deg, #38bdf8, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+        .back-btn {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            background: rgba(56, 189, 248, 0.15);
+            padding: 8px 16px;
+            border-radius: 50px;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+        }
+        .workspace { max-width: 720px; margin: 45px auto 70px; padding: 0 20px; }
+        .box {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 22px;
+            padding: 35px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+        }
+        h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 26px; margin-bottom: 6px; }
+        .sub { color: #94a3b8; font-size: 14.5px; margin-bottom: 20px; }
+        label { display: block; font-size: 14px; font-weight: 600; color: #e2e8f0; margin-top: 16px; margin-bottom: 8px; }
+        input[type="file"], select {
+            width: 100%;
+            padding: 14px;
+            background: rgba(6, 9, 19, 0.9);
+            border: 1px dashed #38bdf8;
+            border-radius: 12px;
+            color: #fff;
+            font-size: 15px;
+        }
+        select { border-style: solid; border-color: #334155; }
+        .btn-analyze {
+            width: 100%;
+            margin-top: 25px;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #0284c7, #4f46e5);
+            color: white;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .result-box {
+            margin-top: 28px;
+            background: rgba(6, 9, 19, 0.92);
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 22px;
+            white-space: pre-wrap;
+            line-height: 1.75;
+            color: #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">⚡ NexaAI Studio</a>
+        <a href="/" class="back-btn">← Home Par Jayein</a>
+    </nav>
+
+    <div class="workspace">
+        <div class="box">
+            <h2>📊 Business PDF & Data Analyzer</h2>
+            <p class="sub">Koi bhi PDF bill, invoice, ya document upload karein — AI uska data aur summary nikal kar dega.</p>
+
+            <form method="POST" enctype="multipart/form-data">
+                <label>Apni PDF File Chunein (.pdf):</label>
+                <input type="file" name="pdf_file" accept=".pdf" required>
+
+                <label>Is PDF se kya nikalna hai?</label>
+                <select name="task">
+                    <option value="summary">📝 Poori PDF ka Short Summary aur Main Points</option>
+                    <option value="data">💰 Bill Details (Naam, Date, Total Amount, Items)</option>
+                    <option value="text">📄 PDF ka Saara Text Bahar Nikalein</option>
+                </select>
+
+                <button type="submit" class="btn-analyze">🔍 PDF Scan & Analyze Karein</button>
+            </form>
+
+            {% if output %}
+            <div class="result-box">
+                <strong style="color:#4ade80;">✅ PDF Analysis Report:</strong><br><br>{{ output }}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
