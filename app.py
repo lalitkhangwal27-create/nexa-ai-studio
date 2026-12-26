@@ -37,7 +37,7 @@ def home():
         
         try:
             response = client.models.generate_content(
-                model="gemini-2.5-flash",
+                model="gemini-3.5-flash-lite",
                 contents=prompt
             )
             result = response.text
@@ -128,7 +128,7 @@ def data_tool():
                         ai_prompt = f"Is PDF bill/document mein se saari zaroori details saaf points mein nikal kar do:\n\n{extracted_text[:6000]}"
 
                     response = client.models.generate_content(
-                        model="gemini-2.5-flash",
+                        model="gemini-3.5-flash-lite",
                         contents=ai_prompt
                     )
                     output = response.text
