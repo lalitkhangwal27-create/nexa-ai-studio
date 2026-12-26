@@ -273,4 +273,37 @@
                     <option value="YouTube Shorts">⚡ YouTube Shorts</option>
                 </select>
 
-                <label>Video ka Topic kya hai?</label>
+                                <label>Video ka Topic kya hai?</label>
+                <input type="text" id="topicInput" name="topic" placeholder="Jaise: Ghar baithe paise kaise kamayein..." required>
+
+                <button type="submit" class="btn-primary" id="submitBtn">✨ AI se Script Generate Karein</button>
+            </form>
+
+            {% if result %}
+            <div class="result-container">
+                <div class="result-top">
+                    <span style="color:#4ade80; font-weight:600;">✅ Aapki Script Taiyar Hai</span>
+                    <button type="button" class="copy-btn" onclick="copyScript()">📋 Copy Script</button>
+                </div>
+                <div class="output-text" id="scriptOutput">{{ result }}</div>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <script>
+        function showLoading() {
+            const btn = document.getElementById('submitBtn');
+            btn.innerHTML = '⏳ AI Script Likh Raha Hai...';
+            btn.style.opacity = '0.8';
+        }
+        function copyScript() {
+            const text = document.getElementById('scriptOutput').innerText;
+            navigator.clipboard.writeText(text);
+            alert('✅ Script copy ho gayi hai!');
+        }
+    </script>
+
+</body>
+</html>
+
