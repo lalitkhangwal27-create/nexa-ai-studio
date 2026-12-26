@@ -3,324 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexaAI Hub — Smart Creator & Business Tools</title>
-    <!-- Modern Google Fonts -->
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com" rel="stylesheet">
-    
-    <style>
-        :root {
-            --bg-dark: #070b14;
-            --card-bg: rgba(17, 25, 40, 0.75);
-            --border-glass: rgba(255, 255, 255, 0.1);
-            --primary: #38bdf8;
-            --accent: #818cf8;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: var(--bg-dark);
-            /* Modern Mesh Gradient + Grid Effect */
-            background-image: 
-                radial-gradient(at 15% 15%, rgba(56, 189, 248, 0.16) 0px, transparent 50%),
-                radial-gradient(at 85% 20%, rgba(129, 140, 248, 0.16) 0px, transparent 50%),
-                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
-            color: var(--text-main);
-            min-height: 100vh;
-            line-height: 1.6;
-        }
-
-        /* Top Navbar */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 18px 8%;
-            background: rgba(7, 11, 20, 0.8);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border-glass);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 22px;
-            font-weight: 800;
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.5px;
-        }
-
-        .nav-badge {
-            background: rgba(56, 189, 248, 0.15);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            padding: 6px 14px;
-            border-radius: 50px;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        /* Hero Section */
-        .hero {
-            text-align: center;
-            padding: 55px 20px 35px;
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .hero h1 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 42px;
-            font-weight: 800;
-            line-height: 1.2;
-            margin-bottom: 15px;
-            letter-spacing: -1px;
-        }
-
-        .hero h1 span {
-            background: linear-gradient(90deg, #38bdf8, #a855f7);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        .hero p {
-            color: var(--text-muted);
-            font-size: 17px;
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* Glassmorphism Cards Grid */
-        .tools-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 24px;
-            max-width: 1050px;
-            margin: 20px auto 50px;
-            padding: 0 20px;
-        }
-
-        .card {
-            background: var(--card-bg);
-            backdrop-filter: blur(16px);
-            border: 1px solid var(--border-glass);
-            border-radius: 18px;
-            padding: 26px;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .card:hover {
-            transform: translateY(-6px);
-            border-color: rgba(56, 189, 248, 0.5);
-            box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.25);
-        }
-
-        .card-active {
-            border-color: rgba(56, 189, 248, 0.4);
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.1);
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 5px 12px;
-            border-radius: 50px;
-            font-size: 12px;
-            font-weight: 600;
-            margin-bottom: 15px;
-        }
-
-        .badge-live {
-            background: rgba(34, 197, 94, 0.15);
-            color: #4ade80;
-            border: 1px solid rgba(34, 197, 94, 0.3);
-        }
-
-        .badge-soon {
-            background: rgba(250, 204, 21, 0.12);
-            color: #facc15;
-            border: 1px solid rgba(250, 204, 21, 0.25);
-        }
-
-        .card h3 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 20px;
-            margin-bottom: 10px;
-            color: #ffffff;
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 14.5px;
-        }
-
-        /* Main Workspace Box */
-        .workspace {
-            max-width: 760px;
-            margin: 0 auto 70px;
-            padding: 0 20px;
-        }
-
-        .workspace-box {
-            background: var(--card-bg);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(56, 189, 248, 0.35);
-            border-radius: 22px;
-            padding: 35px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-        }
-
-        .workspace-header {
-            margin-bottom: 25px;
-        }
-
-        .workspace-header h2 {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 24px;
-            color: #ffffff;
-            margin-bottom: 6px;
-        }
-
-        .workspace-header p {
-            color: var(--text-muted);
-            font-size: 14.5px;
-        }
-
-        label {
-            display: block;
-            font-size: 14px;
-            font-weight: 600;
-            color: #e2e8f0;
-            margin-bottom: 8px;
-            margin-top: 18px;
-        }
-
-        select, input {
-            width: 100%;
-            padding: 14px 16px;
-            background: rgba(7, 11, 20, 0.85);
-            border: 1px solid #334155;
-            border-radius: 12px;
-            color: #ffffff;
-            font-family: 'Inter', sans-serif;
-            font-size: 15px;
-            transition: border-color 0.2s;
-        }
-
-        select:focus, input:focus {
-            outline: none;
-            border-color: #38bdf8;
-            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
-        }
-
-        .btn-primary {
-            width: 100%;
-            margin-top: 25px;
-            padding: 15px;
-            border: none;
-            border-radius: 12px;
-            background: linear-gradient(90deg, #0284c7, #4f46e5);
-            color: white;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            font-size: 16px;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.6);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 25px -6px rgba(56, 189, 248, 0.7);
-        }
-
-        /* Result Output Box */
-        .result-container {
-            margin-top: 30px;
-            background: rgba(7, 11, 20, 0.9);
-            border: 1px solid #334155;
-            border-radius: 14px;
-            padding: 22px;
-        }
-
-        .result-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid #1e293b;
-            padding-bottom: 12px;
-            margin-bottom: 15px;
-        }
-
-        .result-top span {
-            color: #4ade80;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .copy-btn {
-            background: rgba(56, 189, 248, 0.15);
-            color: #38bdf8;
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            padding: 6px 14px;
-            border-radius: 8px;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-
-        .copy-btn:hover { background: #38bdf8; color: #070b14; }
-
-        .output-text {
-            white-space: pre-wrap;
-            color: #e2e8f0;
-            font-size: 15px;
-            line-height: 1.75;
-        }
-
-        @media (max-width: 600px) {
-            .hero h1 { font-size: 30px; }
-            .workspace-box { padding: 22px; }
-        }
-    </style>
-</head>
-<body>
-
-    <!-- Top Navbar -->
-    <nav class="navbar">
-        <div class="logo">⚡ NexaAI Studio</div>
-        <div class="nav-badge">All-in-One Platform</div>
-    </nav>
-
-    <!-- Hero Title -->
-    <section class="workspace" id="creator-tool">
-        <h1>Ek Platform, <span>Smart AI & Business</span> Tools</h1>
-        <p>Creators ke liye viral scripts, students ke liye instant resume, aur businesses ke liye smart data tools — sab kuch ek hi jagah.</p>
-    </section>
-
-     <!DOCTYPE html>
-<html lang="hi">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NexaAI Studio — Smart Creator & Business Tools</title>
     <link rel="preconnect" href="https://googleapis.com">
     <link rel="preconnect" href="https://gstatic.com" crossorigin>
     <link href="https://googleapis.com" rel="stylesheet">
     
     <style>
+        html { scroll-behavior: smooth; }
         :root {
             --bg-dark: #060913;
             --card-bg: rgba(15, 23, 42, 0.72);
@@ -413,7 +102,8 @@
         .card {
             background: var(--card-bg);
             backdrop-filter: blur(16px);
-            border: 1px solid var(--border-glass);
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            box-shadow: 0 0 25px rgba(56, 189, 248, 0.12);
             border-radius: 18px;
             padding: 26px;
             transition: all 0.3s ease;
@@ -424,16 +114,11 @@
 
         .card:hover {
             transform: translateY(-6px);
-            border-color: rgba(56, 189, 248, 0.5);
-            box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.25);
+            border-color: rgba(56, 189, 248, 0.7);
+            box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.3);
         }
 
-        .card-active {
-            border-color: rgba(56, 189, 248, 0.45);
-            box-shadow: 0 0 25px rgba(56, 189, 248, 0.12);
-        }
-
-        .badge {
+        .badge-live {
             display: inline-block;
             padding: 5px 12px;
             border-radius: 50px;
@@ -441,10 +126,10 @@
             font-weight: 600;
             margin-bottom: 14px;
             width: fit-content;
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.35);
         }
-
-        .badge-live { background: rgba(34, 197, 94, 0.15); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.35); }
-        .badge-soon { background: rgba(250, 204, 21, 0.12); color: #facc15; border: 1px solid rgba(250, 204, 21, 0.25); }
 
         .card h3 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 20px; margin-bottom: 10px; color: #fff; }
         .card p { color: var(--text-muted); font-size: 14.5px; margin-bottom: 18px; }
@@ -461,6 +146,7 @@
             font-weight: 600;
             font-size: 14px;
             transition: 0.2s;
+            cursor: pointer;
         }
         .card-btn:hover { background: #38bdf8; color: #060913; }
 
@@ -546,29 +232,45 @@
     </section>
 
     <section class="tools-grid">
-        <div class="card card-active">
+        <div class="card">
             <div>
-                <span class="badge badge-live">● Live & Active</span>
+                <span class="badge-live">● Live & Active</span>
                 <h3>1. Creator AI Studio</h3>
                 <p>YouTube videos aur Instagram Reels ke liye high-engaging Hinglish scripts, hooks aur trending hashtags banayein.</p>
             </div>
-            <a href="#creator-tool" class="card-btn">Neeche Use Karein ↓</a>
+            <a href="#creator-tool" onclick="document.getElementById('topicInput').focus();" class="card-btn">Neeche Use Karein ↓</a>
         </div>
 
-                <div class="card card-active">
+        <div class="card">
             <div>
-                <span class="badge badge-live">● Live & Active</span>
+                <span class="badge-live">● Live & Active</span>
                 <h3>2. Instant Resume Builder</h3>
                 <p>Apni details dalein aur 1 click mein clean, professional job resume ya biodata PDF download karein.</p>
             </div>
             <a href="/resume" class="card-btn">Resume Banayein →</a>
         </div>
 
-        <div class="card card-active">
+        <div class="card">
             <div>
-                <span class="badge badge-live">● Live & Active</span>
+                <span class="badge-live">● Live & Active</span>
                 <h3>3. Business Data Helper</h3>
                 <p>PDF files se kaam ka data nikalne aur bills/documents ko AI se analyze karne ka smart tool.</p>
             </div>
             <a href="/data-tool" class="card-btn">PDF Tool Kholein →</a>
         </div>
+    </section>
+
+    <section class="workspace" id="creator-tool">
+        <div class="workspace-box">
+            <h2>🎬 Viral Script & Hashtag Generator</h2>
+            <p class="sub">Neeche apna platform chunein aur topic likhein, AI aapke liye poori script taiyar kar dega.</p>
+
+            <form method="POST" onsubmit="showLoading()">
+                <label>Platform Chunein:</label>
+                <select name="platform">
+                    <option value="YouTube Long Video">🎥 YouTube Long Video</option>
+                    <option value="Instagram Reel (30-60 Sec)">📱 Instagram Reel (30-60 Sec)</option>
+                    <option value="YouTube Shorts">⚡ YouTube Shorts</option>
+                </select>
+
+                <label>Video ka Topic kya hai?</label>
